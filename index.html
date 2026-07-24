@@ -55,20 +55,38 @@
             margin-bottom: 20px;
         }
 
-        /* GIF Grid Layout styling */
-        .gif-container {
+        /* 100% Self-Contained Built-in Cute Moving Elements */
+        .cat-art-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 20px 0 30px 0;
+        }
+
+        .pixel-cat-box {
+            width: 100px;
+            height: 100px;
+            background: #fff5f7;
+            border: 2px dashed var(--primary-pink);
+            border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 15px;
-            margin-bottom: 25px;
+            font-size: 45px;
+            box-shadow: 0 4px 10px rgba(255, 183, 197, 0.2);
         }
 
-        .gif-container img {
-            width: 150px;
-            height: 150px;
-            object-fit: contain;
-            border-radius: 16px;
+        .bounce-1 {
+            animation: superBounce 0.6s infinite alternate ease-in-out;
+        }
+
+        .bounce-2 {
+            animation: superBounce 0.6s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes superBounce {
+            0% { transform: translateY(0) scale(1) rotate(-4deg); }
+            100% { transform: translateY(-20px) scale(1.05) rotate(4deg); }
         }
 
         .page {
@@ -217,10 +235,10 @@
 
         .success-animation {
             font-size: 50px;
-            animation: bounce 1s infinite alternate;
+            animation: endBounce 1s infinite alternate;
         }
 
-        @keyframes bounce {
+        @keyframes endBounce {
             from { transform: translateY(0); }
             to { transform: translateY(-10px); }
         }
@@ -235,10 +253,10 @@
         <h1>I love you bby ❤️</h1>
         <h2>I hope this makes you smile!</h2>
 
-        <!-- High-availability unblockable direct GIF renders -->
-        <div class="gif-container">
-            <img src="https://media.tenor.com/Z6jW5mC73g8AAAAi/happy-cat-happy-happy-happy.gif" alt="Happy Happy Cat">
-            <img src="https://media.tenor.com/Nk_m9P4D64wAAAAi/cat-dancing.gif" alt="Dancing Cat Goofy">
+        <!-- Guaranteed to display properly everywhere -->
+        <div class="cat-art-container">
+            <div class="pixel-cat-box bounce-1">🐱</div>
+            <div class="pixel-cat-box bounce-2">🐈‍⬛</div>
         </div>
 
         <h3 style="font-size: 20px; margin-bottom: 25px; color: var(--dark-pink);">Will you go out on a date with me when you get here?</h3>
