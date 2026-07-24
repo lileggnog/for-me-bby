@@ -55,38 +55,23 @@
             margin-bottom: 20px;
         }
 
-        /* 100% Self-Contained Built-in Cute Moving Elements */
-        .cat-art-container {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            margin: 20px 0 30px 0;
-        }
-
-        .pixel-cat-box {
-            width: 100px;
-            height: 100px;
-            background: #fff5f7;
-            border: 2px dashed var(--primary-pink);
-            border-radius: 50%;
+        /* Clean Photo Layout for Meme Cats */
+        .cat-photo-container {
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 45px;
-            box-shadow: 0 4px 10px rgba(255, 183, 197, 0.2);
+            gap: 12px;
+            margin: 20px 0 25px 0;
+            flex-wrap: wrap;
         }
 
-        .bounce-1 {
-            animation: superBounce 0.6s infinite alternate ease-in-out;
-        }
-
-        .bounce-2 {
-            animation: superBounce 0.6s infinite alternate-reverse ease-in-out;
-        }
-
-        @keyframes superBounce {
-            0% { transform: translateY(0) scale(1) rotate(-4deg); }
-            100% { transform: translateY(-20px) scale(1.05) rotate(4deg); }
+        .cat-photo-container img {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 2px solid var(--primary-pink);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
         }
 
         .page {
@@ -235,10 +220,10 @@
 
         .success-animation {
             font-size: 50px;
-            animation: endBounce 1s infinite alternate;
+            animation: finalBounce 1s infinite alternate;
         }
 
-        @keyframes endBounce {
+        @keyframes finalBounce {
             from { transform: translateY(0); }
             to { transform: translateY(-10px); }
         }
@@ -253,10 +238,10 @@
         <h1>I love you bby ❤️</h1>
         <h2>I hope this makes you smile!</h2>
 
-        <!-- Guaranteed to display properly everywhere -->
-        <div class="cat-art-container">
-            <div class="pixel-cat-box bounce-1">🐱</div>
-            <div class="pixel-cat-box bounce-2">🐈‍⬛</div>
+        <!-- Reliable, fast-loading image content delivery endpoints -->
+        <div class="cat-photo-container">
+            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400" alt="Cool Cat">
+            <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=400" alt="Glasses Cat">
         </div>
 
         <h3 style="font-size: 20px; margin-bottom: 25px; color: var(--dark-pink);">Will you go out on a date with me when you get here?</h3>
