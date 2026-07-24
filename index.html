@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Love You Bby ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #ffeef2;
+            --card-bg: #ffffff;
+            --primary-pink: #ffb7c5;
+            --dark-pink: #d63384;
+            --accent-teal: #0e7c7b;
+            --text-color: #5a4a4a;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 3px solid var(--primary-pink);
+            border-radius: 24px;
+            padding: 30px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(255, 183, 197, 0.4);
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--dark-pink);
+            margin-top: 0;
+            font-size: 28px;
+        }
+
+        h2 {
+            font-size: 18px;
+            color: #7d6b6b;
+            margin-bottom: 20px;
+        }
+
+        /* GIF Grid Layout styling */
+        .gif-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .gif-container img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            border-radius: 16px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .ask-buttons {
+            margin-top: 30px;
+            position: relative;
+            height: 60px;
+            width: 100%;
+        }
+
+        .primary-action-btn {
+            background-color: var(--dark-pink);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 18px;
+            font-family: 'Fredoka One', cursive;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(214, 51, 132, 0.3);
+            transition: transform 0.1s ease;
+        }
+
+        .primary-action-btn:hover {
+            transform: scale(1.05);
+        }
+
+        #noBtn {
+            background: #fce8eb;
+            color: #c78895;
+            border: 1px dashed var(--primary-pink);
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.1s ease;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .option-card {
+            background: #fff5f7;
+            border: 2px solid var(--primary-pink);
+            border-radius: 16px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .option-card:hover {
+            transform: scale(1.02);
+            background: #ffe3e8;
+        }
+
+        .option-card.selected {
+            background: #ffcbd5;
+            border-color: var(--dark-pink);
+            color: var(--dark-pink);
+        }
+
+        .emoji {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        #restaurant-input-container {
+            display: none;
+            width: 100%;
+            margin-top: 8px;
+            box-sizing: border-box;
+        }
+
+        #restaurant-name {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--primary-pink);
+            border-radius: 8px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 14px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .datetime-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            flex: 1;
+            text-align: left;
+        }
+
+        .input-group label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 6px;
+            color: #8a7676;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--primary-pink);
+            border-radius: 10px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+            background: #fff5f7;
+        }
+
+        .submit-btn {
+            background-color: var(--accent-teal);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 18px;
+            font-family: 'Fredoka One', cursive;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 10px rgba(14, 124, 123, 0.3);
+        }
+
+        .success-animation {
+            font-size: 50px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="mainCard">
+
+    <!-- PAGE 1: THE INITIAL PROPOSAL -->
+    <div id="page1" class="page active">
+        <h1>I love you bby ❤️</h1>
+        <h2>I hope this makes you smile!</h2>
+
+        <!-- High-availability unblockable direct GIF renders -->
+        <div class="gif-container">
+            <img src="https://media.tenor.com/Z6jW5mC73g8AAAAi/happy-cat-happy-happy-happy.gif" alt="Happy Happy Cat">
+            <img src="https://media.tenor.com/Nk_m9P4D64wAAAAi/cat-dancing.gif" alt="Dancing Cat Goofy">
+        </div>
+
+        <h3 style="font-size: 20px; margin-bottom: 25px; color: var(--dark-pink);">Will you go out on a date with me when you get here?</h3>
+
+        <div class="ask-buttons">
+            <button class="primary-action-btn" id="yesBtn" onclick="goToPage2()">Yes!</button>
+            <button id="noBtn" onmouseover="dodge()" onclick="dodge()">No</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2: THE SELECTOR MENUS -->
+    <div id="page2" class="page">
+        <h1>Yay! Let's plan it! ✨</h1>
+        <h2 style="margin-bottom: 25px;">Pick what we are doing:</h2>
+
+        <div class="options-grid">
+            <div class="option-card" id="opt-beach" onclick="selectOption('Beach')">
+                <span class="emoji">🏖️</span>
+                <span>Beach Sunset Trip</span>
+            </div>
+            
+            <div class="option-card" id="opt-eat" onclick="selectOption('Going out to eat')">
+                <span class="emoji">🍕</span>
+                <span>Going Out to Eat</span>
+                <div id="restaurant-input-container" onclick="event.stopPropagation();">
+                    <input type="text" id="restaurant-name" placeholder="Type the restaurant here...">
+                </div>
+            </div>
+            
+            <div class="option-card" id="opt-horror" onclick="selectOption('Horror movie night')">
+                <span class="emoji">🍿👻</span>
+                <span>Horror Themed Movie Night</span>
+            </div>
+        </div>
+
+        <div class="datetime-container">
+            <div class="input-group">
+                <label for="datePicker">Pick a Day</label>
+                <input type="date" id="datePicker">
+            </div>
+            <div class="input-group">
+                <label for="timePicker">Pick a Time</label>
+                <input type="time" id="timePicker">
+            </div>
+        </div>
+
+        <button class="submit-btn" onclick="submitPlan()">Lock In Our Date! 🌹</button>
+    </div>
+
+</div>
+
+<script>
+    let selectedDateActivity = "";
+
+    function goToPage2() {
+        const noBtn = document.getElementById('noBtn');
+        noBtn.style.display = 'none'; 
+        
+        document.getElementById('page1').classList.remove('active');
+        document.getElementById('page2').classList.add('active');
+    }
+
+    function selectOption(activity) {
+        selectedDateActivity = activity;
+        
+        document.getElementById('opt-beach').classList.remove('selected');
+        document.getElementById('opt-eat').classList.remove('selected');
+        document.getElementById('opt-horror').classList.remove('selected');
+        document.getElementById('restaurant-input-container').style.display = 'none';
+
+        if(activity === 'Beach') document.getElementById('opt-beach').classList.add('selected');
+        if(activity === 'Horror movie night') document.getElementById('opt-horror').classList.add('selected');
+        
+        if(activity === 'Going out to eat') {
+            document.getElementById('opt-eat').classList.add('selected');
+            document.getElementById('restaurant-input-container').style.display = 'block';
+        }
+    }
+
+    function dodge() {
+        const noBtn = document.getElementById('noBtn');
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40) + 20;
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40) + 20;
+        
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+        noBtn.style.zIndex = '9999';
+    }
+
+    function submitPlan() {
+        const dateVal = document.getElementById('datePicker').value;
+        const timeVal = document.getElementById('timePicker').value;
+        let finalSelectionText = selectedDateActivity;
+
+        if(!selectedDateActivity) {
+            alert("Pick your favorite date activity first! 💕");
+            return;
+        }
+        if(!dateVal || !timeVal) {
+            alert("Don't forget to pick a day and time! ⏰");
+            return;
+        }
+
+        if(selectedDateActivity === 'Going out to eat') {
+            const restaurant = document.getElementById('restaurant-name').value;
+            finalSelectionText += restaurant ? ` at ${restaurant}` : " (Anywhere you want!)";
+        }
+
+        document.getElementById('mainCard').innerHTML = `
+            <div class="success-animation">😻🎉</div>
+            <h1 style="color: var(--dark-pink); margin-top: 15px;">It's officially locked in!</h1>
+            <p style="font-size: 16px; font-weight: bold; line-height: 1.6;">
+                Can't wait until you're finally down here! <br><br>
+                ✨ <strong>Our Schedule:</strong><br>
+                🌹 ${finalSelectionText}<br>
+                📅 Date: ${dateVal}<br>
+                ⏰ Time: ${timeVal}
+            </p>
+        `;
+    }
+</script>
+
+</body>
+</html>
