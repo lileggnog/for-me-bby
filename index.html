@@ -55,7 +55,6 @@
             margin-bottom: 20px;
         }
 
-        /* Clean Photo Layout for Meme Cats */
         .cat-photo-container {
             display: flex;
             justify-content: center;
@@ -223,6 +222,13 @@
             animation: finalBounce 1s infinite alternate;
         }
 
+        .error-message {
+            color: var(--dark-pink);
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
         @keyframes finalBounce {
             from { transform: translateY(0); }
             to { transform: translateY(-10px); }
@@ -238,7 +244,6 @@
         <h1>I love you bby ❤️</h1>
         <h2>I hope this makes you smile!</h2>
 
-        <!-- Reliable, fast-loading image content delivery endpoints -->
         <div class="cat-photo-container">
             <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400" alt="Cool Cat">
             <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=400" alt="Glasses Cat">
@@ -253,12 +258,16 @@
     </div>
 
     <!-- PAGE 2: THE SELECTOR MENUS -->
-    <div id="page2" class="page">
+    <!-- Form integration using Formspree AJAX hooks -->
+    <form id="date-form" class="page">
         <h1>Yay! Let's plan it! ✨</h1>
         <h2 style="margin-bottom: 25px;">Pick what we are doing:</h2>
 
+        <!-- Fields utilize data-fs-field to attach correctly to the SDK -->
+        <input type="hidden" name="activity" id="hiddenActivity" data-fs-field>
+
         <div class="options-grid">
-            <div class="option-card" id="opt-beach" onclick="selectOption('Beach')">
+            <div class="option-card" id="opt-beach" onclick="selectOption('Beach Sunset Trip')">
                 <span class="emoji">🏖️</span>
                 <span>Beach Sunset Trip</span>
             </div>
@@ -267,11 +276,11 @@
                 <span class="emoji">🍕</span>
                 <span>Going Out to Eat</span>
                 <div id="restaurant-input-container" onclick="event.stopPropagation();">
-                    <input type="text" id="restaurant-name" placeholder="Type the restaurant here...">
+                    <input type="text" name="restaurant" id="restaurant-name" placeholder="Type the restaurant here..." data-fs-field>
                 </div>
             </div>
             
-            <div class="option-card" id="opt-horror" onclick="selectOption('Horror movie night')">
+            <div class="option-card" id="opt-horror" onclick="selectOption('Horror Movie Night')">
                 <span class="emoji">🍿👻</span>
                 <span>Horror Themed Movie Night</span>
             </div>
@@ -280,15 +289,29 @@
         <div class="datetime-container">
             <div class="input-group">
                 <label for="datePicker">Pick a Day</label>
-                <input type="date" id="datePicker">
+                <input type="date" name="date" id="datePicker" data-fs-field>
             </div>
             <div class="input-group">
                 <label for="timePicker">Pick a Time</label>
-                <input type="time" id="timePicker">
+                <input type="time" name="time" id="timePicker" data-fs-field>
             </div>
         </div>
 
-        <button class="submit-btn" onclick="submitPlan()">Lock In Our Date! 🌹</button>
+        <div style="height: 10px;"></div>
+        <button type="submit" class="submit-btn" data-fs-submit-btn>Lock In Our Date! 🌹</button>
+        
+        <!-- Target container for any potential network validation errors -->
+        <div class="error-message" data-fs-error></div>
+    </form>
+
+    <!-- SUCCESS CONTAINER (Hidden initially, triggered by AJAX success hook) -->
+    <div id="fs-success-card" style="display: none;">
+        <div class="success-animation">😻🎉</div>
+        <h1 style="color: var(--dark-pink); margin-top: 15px;">It's officially locked in!</h1>
+        <p style="font-size: 16px; font-weight: bold; line-height: 1.6;">
+            Can't wait until you're finally down here!<br><br>
+            ✨ The details have been sent straight to my inbox. 💕
+        </p>
     </div>
 
 </div>
@@ -312,14 +335,28 @@
         document.getElementById('opt-horror').classList.remove('selected');
         document.getElementById('restaurant-input-container').style.display = 'none';
 
-        if(activity === 'Beach') document.getElementById('opt-beach').classList.add('selected');
-        if(activity === 'Horror movie night') document.getElementById('opt-horror').classList.add('selected');
+        if(activity === 'Beach Sunset Trip') document.getElementById('opt-beach').classList.add('selected');
+        if(activity === 'Horror Movie Night') document.getElementById('opt-horror').classList.add('selected');
         
         if(activity === 'Going out to eat') {
             document.getElementById('opt-eat').classList.add('selected');
             document.getElementById('restaurant-input-container').style.display = 'block';
         }
+
+        updateHiddenField();
     }
+
+    function updateHiddenField() {
+        let finalSelectionText = selectedDateActivity;
+        if(selectedDateActivity === 'Going out to eat') {
+            const restaurant = document.getElementById('restaurant-name').value;
+            finalSelectionText += restaurant ? ` at ${restaurant}` : "";
+        }
+        document.getElementById('hiddenActivity').value = finalSelectionText;
+    }
+
+    // Keep hidden input field fresh if they type a custom restaurant name
+    document.getElementById('restaurant-name').addEventListener('input', updateHiddenField);
 
     function dodge() {
         const noBtn = document.getElementById('noBtn');
@@ -332,38 +369,21 @@
         noBtn.style.zIndex = '9999';
     }
 
-    function submitPlan() {
-        const dateVal = document.getElementById('datePicker').value;
-        const timeVal = document.getElementById('timePicker').value;
-        let finalSelectionText = selectedDateActivity;
-
-        if(!selectedDateActivity) {
-            alert("Pick your favorite date activity first! 💕");
-            return;
+    // Formspree SDK Initialization Hooks
+    window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+    
+    formspree('initForm', { 
+        formElement: '#date-form', 
+        formId: 'mnjegbva',
+        onSuccess: function() {
+            // Smoothly swap forms out for the final animation state on successful AJAX transmission
+            document.getElementById('date-form').style.display = 'none';
+            document.getElementById('fs-success-card').style.display = 'block';
         }
-        if(!dateVal || !timeVal) {
-            alert("Don't forget to pick a day and time! ⏰");
-            return;
-        }
-
-        if(selectedDateActivity === 'Going out to eat') {
-            const restaurant = document.getElementById('restaurant-name').value;
-            finalSelectionText += restaurant ? ` at ${restaurant}` : " (Anywhere you want!)";
-        }
-
-        document.getElementById('mainCard').innerHTML = `
-            <div class="success-animation">😻🎉</div>
-            <h1 style="color: var(--dark-pink); margin-top: 15px;">It's officially locked in!</h1>
-            <p style="font-size: 16px; font-weight: bold; line-height: 1.6;">
-                Can't wait until you're finally down here! <br><br>
-                ✨ <strong>Our Schedule:</strong><br>
-                🌹 ${finalSelectionText}<br>
-                📅 Date: ${dateVal}<br>
-                ⏰ Time: ${timeVal}
-            </p>
-        `;
-    }
+    });
 </script>
+<!-- Formspree Library Injection Payload -->
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 
 </body>
 </html>
